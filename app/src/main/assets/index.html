@@ -373,6 +373,7 @@
   .foot{color:var(--muted);font-size:12.5px;line-height:1.8;text-align:center;margin:4px 4px 0}
   /* 安卓 App 下载 */
   .app-dl{text-align:center;margin:0 0 14px}
+  html.in-app .app-dl{display:none}
   .app-dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
     min-height:50px;padding:11px 22px;border-radius:12px;text-decoration:none;
     background:linear-gradient(135deg,var(--deep),#4a3421);color:var(--deep-ink);
@@ -388,6 +389,17 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<script>
+/* 在 App 客户端里打开时不显示「下载安卓App」按钮：
+   离线 App 走 file: 协议；在线 App 的 WebView 的 UA 含 wv / 玄机AIApp 标记。
+   普通浏览器里正常显示。 */
+(function(){
+  var ua = navigator.userAgent || '';
+  if (location.protocol === 'file:' || /\bwv\b/.test(ua) || ua.indexOf('玄机AIApp') !== -1) {
+    document.documentElement.classList.add('in-app');
+  }
+})();
+</script>
 </head>
 <body>
 <div class="app">
@@ -465,7 +477,7 @@
       </div>
 
       <div class="app-dl">
-        <a class="app-dl-btn" href="https://xuanjiai.app/xuanji-ai.apk" target="_blank" rel="noopener" aria-label="下载安卓App：玄机AI心情助手（178KB）">
+        <a class="app-dl-btn" href="/xuanji-ai.apk" target="_blank" rel="noopener" aria-label="下载安卓App：玄机AI心情助手（178KB）">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6M9.5 10.8L12 13.3l2.5-2.5"/><path d="M10.8 18.6h2.4"/></svg>
           下载安卓App · 玄机AI心情助手
         </a>
@@ -715,7 +727,7 @@
           <span class="p-d">生辰只保存在你这台手机的本地存储里，在本机计算，刷新自动恢复；不上传服务器，别人看不到。</span></span>
         </div>
       <div class="app-dl">
-        <a class="app-dl-btn" href="https://xuanjiai.app/xuanji-ai.apk" target="_blank" rel="noopener" aria-label="下载安卓App：玄机AI心情助手（178KB）">
+        <a class="app-dl-btn" href="/xuanji-ai.apk" target="_blank" rel="noopener" aria-label="下载安卓App：玄机AI心情助手（178KB）">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6M9.5 10.8L12 13.3l2.5-2.5"/><path d="M10.8 18.6h2.4"/></svg>
           下载安卓App · 玄机AI心情助手
         </a>
