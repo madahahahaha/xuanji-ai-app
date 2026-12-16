@@ -23,14 +23,15 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
-        s.setAllowFileAccess(true);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
+        s.setUserAgentString(s.getUserAgentString() + " 玄机AIApp/1.4");
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
-                if (url.startsWith("file://")) {
+                String host = request.getUrl().getHost();
+                if (host != null && (host.equals("xuanjiai.app") || host.endsWith(".xuanjiai.app"))) {
                     return false;
                 }
                 // External links (Afdian payment etc.) open in system browser
@@ -45,7 +46,7 @@ public class MainActivity extends Activity {
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
-            webView.loadUrl("file:///android_asset/index.html");
+            webView.loadUrl("https://xuanjiai.app");
         }
     }
 
